@@ -1,0 +1,18 @@
+
+"Plugin 'junegunn/vim-easy-align'
+"Plugin 'majutsushi/tagbar'
+"Plugin 'mileszs/ack.vim'
+"Plugin 'tpope/vim-fugitive'
+"Plugin 'junegunn/gv.vim'
+"Plugin 'airblade/vim-gitgutter'
+"Plugin 'vim-airline/vim-airline'
+"Plugin 'vim-airline/vim-airline-themes'
+"Plugin 'easymotion/vim-easymotion'
+"Plugin 'kshenoy/vim-signature'
+
+Plugin 'psliwka/vim-smoothie'
+Plugin 'yggdroot/indentline'
+Plugin 'tpope/vim-surround'
+Plugin 'christoomey/vim-tmux-navigator'
+Plugin 'tpope/vim-commentary'
+Plugin 'roman/golden-ratio'
