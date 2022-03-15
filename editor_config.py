@@ -19,9 +19,8 @@ def install_editor(editor="nvim"):
         call("sudo apt install -y neovim")
 
     path = home+"/.config/nvim"
-    if check_path(path) == False:
-        #Make the directory
-        os.makedirs(path)
+    os.makedirs(path, exist_ok=True)
+    os.makedirs(os.path.join(path, "undodir"), exist_ok=True)
 
 
 def install_package_manager():
