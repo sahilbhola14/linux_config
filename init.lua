@@ -1,7 +1,4 @@
-vim.cmd([[
-"Importing the .vimrc config
-source ~/.vimrc
-]])
-
+require('vimrc')
+require('plugins')
 require('lsp')
 

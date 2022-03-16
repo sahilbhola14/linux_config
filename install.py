@@ -9,6 +9,6 @@ from inputrc_config import configure_inputrc
 configure_editor()
 
 #Configure input rc
-configure_inputrc()
+#configure_inputrc()
 
 
