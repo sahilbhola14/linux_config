@@ -104,10 +104,10 @@ nnoremap <C-H> <C-W><C-H>
 " }}}
 
 
-" Easy align config {{{
-xmap ga <Plug>(EasyAlign)
-nmap ga <Plug>(EasyAlign)
-" }}}
+" " Easy align config {{{
+" xmap ga <Plug>(EasyAlign)
+" nmap ga <Plug>(EasyAlign)
+" " }}}
 
 
 " Visual Indentation{{{
@@ -122,7 +122,8 @@ let g:AutoPairsShortcutFastWrap = '<C-E>'
 
 " Additional maps{{{
 nnoremap <silent> <F2> :TagbarToggle<CR>
-nmap <silent> <C-Space> :FZF<CR>
+nmap <silent> <C-p> :FZF<CR>
+nnoremap <silent> nh :noh<CR>
 "}}}
 
 
@@ -144,4 +145,11 @@ inoremap . .<C-g>u
 inoremap ! !<C-g>u
 inoremap ? ?<C-g>u
 "}}}
+ 
+" Pomodoro{{{
+let g:pomodoro_do_log = 1
+"}}}
 
+" Diabling Indent line for tex file(Formatting purposes){{{
+au BufRead,BufWritePre *tex :IndentLinesDisable 
+"}}}

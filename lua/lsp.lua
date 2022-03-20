@@ -12,6 +12,10 @@ keymap('n', 'gi', ':lua vim.lsp.buf.implementation()<cr>', {noremap = true, sile
 keymap('n', 'gt', ':lua vim.lsp.buf.type_definition()<cr>', {noremap = true, silent = true})
 keymap('n', '<c-k>', ':lua vim.lsp.buf.signature_help()<cr>', {noremap = true, silent = true})
 keymap('n', 'K', ':lua vim.lsp.buf.hover()<cr>', {noremap = true, silent = true})
+keymap('n', '<space>e', ':lua vim.diagnostic.open_float()<CR>', {noremap = true, silent = true})
+keymap('n', '[d', ':lua vim.diagnostic.goto_prev()<CR>', {noremap = true, silent = true})
+keymap('n', ']d', ':lua vim.diagnostic.goto_next()<CR>', {noremap = true, silent = true})
+keymap('n', '<space>f', ':lua vim.lsp.buf.formatting()<CR>', {noremap = true, silent = true})
 
 local cmp = require'cmp'
 
@@ -71,13 +75,27 @@ cmp.setup.cmdline(':', {
 
 -- Setup lspconfig.
 local capabilities = require('cmp_nvim_lsp').update_capabilities(vim.lsp.protocol.make_client_capabilities())
--- Replace <YOUR_LSP_SERVER> with each lsp server you've enabled.
-require('lspconfig')['clangd'].setup {
-    capabilities = capabilities
-}
-require('lspconfig')['pyright'].setup {
-    capabilities = capabilities
-}
-require('lspconfig')['texlab'].setup {
-    capabilities = capabilities
-}
+-- -- Replace <YOUR_LSP_SERVER> with each lsp server you've enabled.
+-- require('lspconfig')['clangd'].setup {
+--     capabilities = capabilities
+-- }
+-- require('lspconfig')['pyright'].setup {
+--     capabilities = capabilities
+-- }
+-- require('lspconfig')['texlab'].setup {
+--     capabilities = capabilities
+-- }
+-- require('lspconfig')['pylsp'].setup {
+--     capabilities = capabilities
+-- }
+
+local servers = { 'pyright', 'pylsp', 'clangd', 'texlab' }
+for _, lsp in pairs(servers) do
+  require('lspconfig')[lsp].setup {
+    capabilities = capabilities,
+    flags = {
+      -- This will be the default in neovim 0.7+
+      debounce_text_changes = 150,
+    }
+  }
+end

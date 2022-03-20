@@ -50,16 +50,22 @@ def install_packages():
     call("nvim --cmd '' -c 'PluginInstall' -c 'qa!'")
 
 
+def clean_packages():
+    """Function clears the redundant packages"""
+    call("nvim --cmd '' -c 'PluginClean' -c 'qa!'")
+
+
 def configure_editor():
     install_editor()
-    #install_package_manager()
+    install_package_manager()
 
-    #Setup Vimrc
+    ##Setup Vimrc
     create_links(local_file="vimrc", target_file=home+"/.vimrc")
     create_links(local_file="vim/vim_plugins", target_file=home+"/.vim/.vim_plugins")
-    create_links(local_file="vim/autoload", target_file=home+"/.config/nvim/autoload")
+    #create_links(local_file="vim/autoload", target_file=home+"/.config/nvim/autoload")
     create_links(local_file="colors", target_file=home+"/.config/nvim/colors")
 
     create_links(local_file="init.lua", target_file=home+"/.config/nvim/init.lua")
     create_links(local_file="lua", target_file=home+"/.config/nvim/lua")
-    #install_packages()
+    install_packages()
+    clean_packages()
