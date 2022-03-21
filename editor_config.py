@@ -36,12 +36,12 @@ def create_links(local_file, target_file):
     local_file = os.path.abspath(local_file)
     if os.path.exists(target_file):
         if os.path.islink(target_file):
-            print('Removing existing symbolic link ' + target_file)
+            print('(X) Removing existing symbolic link ' + target_file)
             call('rm ' + target_file)
         else:
             print('Creating backup for ' + target_file)
             call('mv ' + target_file + ' ' + target_file + '.bak')
-    print('Creating symbolic link ' + target_file)
+    print('(->) Creating symbolic link ' + target_file)
     call('ln -s ' + local_file + ' ' + target_file)
 
 
@@ -56,16 +56,23 @@ def clean_packages():
 
 
 def configure_editor():
+    # Install NVIM (stable)
     install_editor()
+
+    # Install package manager
     install_package_manager()
 
-    ##Setup Vimrc
-    create_links(local_file="vimrc", target_file=home+"/.vimrc")
-    create_links(local_file="vim/vim_plugins", target_file=home+"/.vim/.vim_plugins")
-    #create_links(local_file="vim/autoload", target_file=home+"/.config/nvim/autoload")
-    create_links(local_file="colors", target_file=home+"/.config/nvim/colors")
+    # Vim setup
+    create_links(local_file="config/vim/vimrc", target_file=home+"/.vimrc")
+    create_links(local_file="config/vim/plugins", target_file=home+"/.vim/.plugins")
 
-    create_links(local_file="init.lua", target_file=home+"/.config/nvim/init.lua")
-    create_links(local_file="lua", target_file=home+"/.config/nvim/lua")
+    # Nvim setup
+    create_links(local_file="config/nvim/colors", target_file=home+"/.config/nvim/colors")
+    create_links(local_file="config/nvim/init.lua", target_file=home+"/.config/nvim/init.lua")
+    create_links(local_file="config/nvim/lua", target_file=home+"/.config/nvim/lua")
+
+    # Packages installation
     install_packages()
+
+    # Clean unused packages
     clean_packages()

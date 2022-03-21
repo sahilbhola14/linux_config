@@ -104,12 +104,6 @@ nnoremap <C-H> <C-W><C-H>
 " }}}
 
 
-" " Easy align config {{{
-" xmap ga <Plug>(EasyAlign)
-" nmap ga <Plug>(EasyAlign)
-" " }}}
-
-
 " Visual Indentation{{{
 let g:indentLine_char_list = ['|', '¦', '┆', '┊']
 "}}}
@@ -152,4 +146,5 @@ let g:pomodoro_do_log = 1
 
 " Diabling Indent line for tex file(Formatting purposes){{{
 au BufRead,BufWritePre *tex :IndentLinesDisable 
-"}}}
+"}}
+"

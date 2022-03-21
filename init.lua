@@ -1,4 +1,5 @@
 require('vimrc')
 require('plugins')
-require('lsp')
+--require('lsp')
+--require('treesitter')
 
