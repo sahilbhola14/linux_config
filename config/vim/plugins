@@ -14,6 +14,7 @@ Plugin 'vim-airline/vim-airline-themes'
 Plugin 'yggdroot/indentline'
 Plugin 'wakatime/vim-wakatime'
 Plugin 'adelarsq/vim-pomodoro'
+Plugin 'tpope/vim-fugitive'
 
 if has("nvim")
     Plugin 'neovim/nvim-lspconfig'
