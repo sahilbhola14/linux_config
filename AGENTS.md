@@ -4,7 +4,7 @@ Guidance for AI coding agents (Claude Code and others) working in this repo.
 
 ## What this repo is
 
-Personal dotfiles for **Neovim, Vim and tmux** (plus an opt-in readline
+Personal dotfiles for **Neovim, Vim, tmux and git** (plus an opt-in readline
 `inputrc`), installable on any Linux or macOS machine with `./install.sh`.
 The installer symlinks the configs into `$HOME`, installs Neovim ≥ 0.11
 (Homebrew on macOS, otherwise the official release tarball into `~/.local`,
@@ -23,6 +23,7 @@ installs plugins headlessly with vim-plug.
 | `nvim/init.lua`     | sources `vim/vimrc`, then `lua/lsp.lua`                         | `~/.config/nvim`  |
 | `nvim/lua/lsp.lua`  | LSP (pyright, clangd, texlab) + nvim-cmp                        | —                 |
 | `tmux/tmux.conf`    | tmux config with vim-tmux-navigator bindings                    | `~/.tmux.conf`    |
+| `git/gitconfig`     | git aliases + `core.editor`; no identity                        | included from `~/.gitconfig` |
 | `shell/inputrc`     | readline vi-mode                                                | `~/.inputrc`      |
 
 Plugins, undo files and other state live **outside** the repo
@@ -45,6 +46,9 @@ Plugins, undo files and other state live **outside** the repo
   plugins are installed (`pcall(require, ...)`, `silent!`).
 - **Paths.** Resolve repo paths from the symlinked file (`resolve()`,
   `stdpath('config')`), never hard-code `~/linux_config` or a username.
+- Never symlink or overwrite `~/.gitconfig`, and never put `user.name` or
+  `user.email` in `git/gitconfig`: it is included, at the top, so local
+  settings win.
 - Don't install language servers or change the user's shell rc files from
   `install.sh` unless asked.
 

@@ -1,0 +1,22 @@
+# Shared git settings, included from ~/.gitconfig by install.sh:
+#   [include]
+#       path = <repo>/git/gitconfig
+# Keep identity (user.name / user.email) and machine-specific settings in
+# ~/.gitconfig itself; anything set there after the include overrides this file.
+
+[core]
+    editor = nvim
+
+[alias]
+    br = branch
+    co = checkout
+    st = status
+    stu = status
+    ci = commit
+    cis = commit
+    sw = switch
+    df = diff
+    lg = log --oneline --graph --decorate --all
+    unstage = restore --staged
+    last = log -1 HEAD
+    amend = commit --amend --no-edit

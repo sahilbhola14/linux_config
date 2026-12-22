@@ -1,6 +1,6 @@
 # linux_config
 
-My Neovim, Vim and tmux configuration, installable on any Linux or macOS
+My Neovim, Vim, tmux and git configuration, installable on any Linux or macOS
 machine with one command. No root needed for Neovim.
 
 ## Install
@@ -33,12 +33,16 @@ What it does:
    | `~/.config/nvim`      | `nvim/`           |
    | `~/.tmux.conf`        | `tmux/tmux.conf`  |
    | `~/.inputrc` (opt-in) | `shell/inputrc`   |
+
+   `~/.gitconfig` is not replaced. An `[include]` of `git/gitconfig`
+   (aliases, `core.editor = nvim`) is added at its top, so identity and
+   per-machine settings already in it keep priority.
 4. **Plugins.** Installs them headlessly with vim-plug.
 
 Re-running is safe. Options:
 
 ```sh
-./install.sh nvim tmux     # only some components (nvim vim tmux inputrc all)
+./install.sh nvim tmux     # only some components (nvim vim tmux git inputrc all)
 ./install.sh --no-deps     # don't install binaries, just link + plugins
 ./install.sh --no-plugins  # skip :PlugInstall
 ```
@@ -56,6 +60,7 @@ vim/colors/         colorschemes (on the runtimepath of both editors)
 nvim/init.lua       sources vim/vimrc, then lua/lsp.lua
 nvim/lua/lsp.lua    LSP (pyright, clangd, texlab) + nvim-cmp
 tmux/tmux.conf      tmux, with vim-tmux-navigator bindings (Ctrl-h/j/k/l)
+git/gitconfig       git aliases (st, co, br, ci, sw, df, lg, unstage, last, amend)
 shell/inputrc       readline vi-mode
 ```
 

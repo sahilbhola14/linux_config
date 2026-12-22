@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Install Sahil's neovim / vim / tmux config on any Linux or macOS machine.
+# Install Sahil's neovim / vim / tmux / git config on any Linux or macOS machine.
 #
-#   ./install.sh                 # nvim + vim + tmux (default)
+#   ./install.sh                 # nvim + vim + tmux + git (default)
 #   ./install.sh nvim tmux       # only some components
 #   ./install.sh all             # everything, including inputrc
 #   ./install.sh --no-deps       # only link configs + install plugins
@@ -33,7 +33,7 @@ WARNINGS=()
 usage() {
     sed -n '2,10s/^# \{0,1\}//p' "$0"
     cat <<EOF
-Components: nvim vim tmux inputrc all   (default: nvim vim tmux)
+Components: nvim vim tmux git inputrc all   (default: nvim vim tmux git)
 Options:
   --no-deps      don't install neovim/vim/tmux binaries
   --no-plugins   don't run :PlugInstall
@@ -64,12 +64,12 @@ for arg in "$@"; do
         --no-deps) WITH_DEPS=0 ;;
         --no-plugins) WITH_PLUGINS=0 ;;
         -h|--help) usage; exit 0 ;;
-        all) COMPONENTS+=(nvim vim tmux inputrc) ;;
-        nvim|vim|tmux|inputrc) COMPONENTS+=("$arg") ;;
+        all) COMPONENTS+=(nvim vim tmux git inputrc) ;;
+        nvim|vim|tmux|git|inputrc) COMPONENTS+=("$arg") ;;
         *) usage >&2; die "unknown argument: $arg" ;;
     esac
 done
-[ ${#COMPONENTS[@]} -eq 0 ] && COMPONENTS=(nvim vim tmux)
+[ ${#COMPONENTS[@]} -eq 0 ] && COMPONENTS=(nvim vim tmux git)
 want() { local c; for c in "${COMPONENTS[@]}"; do [ "$c" = "$1" ] && return 0; done; return 1; }
 
 OS="$(uname -s)"
@@ -126,6 +126,26 @@ link() {
     fi
     ln -s "$src" "$dst"
     ok "$dst -> $src"
+}
+
+# git_include: make ~/.gitconfig include the repo's git/gitconfig. The include
+# goes at the TOP, so settings already in ~/.gitconfig (identity, per-machine
+# overrides) still win. ~/.gitconfig itself is never replaced.
+git_include() {
+    local inc="$REPO_DIR/git/gitconfig" cfg="$HOME/.gitconfig" tmp
+    have git || { warn "git not found: skipping git config"; return; }
+    if git config --global --get-all include.path 2>/dev/null | grep -qxF "$inc"; then
+        ok "$cfg includes $inc (already)"; return
+    fi
+    if [ -f "$cfg" ]; then
+        cp "$cfg" "$cfg.bak.$STAMP"
+        info "backed up $cfg -> $cfg.bak.$STAMP"
+    fi
+    tmp="$(mktemp)"
+    printf '[include]\n\tpath = %s\n' "$inc" >"$tmp"
+    [ -f "$cfg" ] && cat "$cfg" >>"$tmp"
+    cat "$tmp" >"$cfg" && rm -f "$tmp"
+    ok "$cfg now includes $inc"
 }
 
 # ------------------------------------------------------------- binaries -----
@@ -233,6 +253,7 @@ fi
 if want nvim;    then link "$REPO_DIR/nvim" "$XDG_CONFIG_HOME/nvim"; fi
 if want tmux;    then link "$REPO_DIR/tmux/tmux.conf" "$HOME/.tmux.conf"; fi
 if want inputrc; then link "$REPO_DIR/shell/inputrc" "$HOME/.inputrc"; fi
+if want git;     then git_include; fi
 
 if [ "$WITH_PLUGINS" -eq 1 ] && { want vim || want nvim; }; then
     step "Plugins"
