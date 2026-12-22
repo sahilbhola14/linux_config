@@ -1,5 +1,14 @@
 "Vim RC file"
 "Maintained by : Sahil Bhola"
+"Shared by Vim (~/.vimrc) and Neovim (sourced from nvim/init.lua).
+
+set nocompatible
+
+" Directory holding this file (through the ~/.vimrc symlink), added to the
+" runtimepath so vim-plug (autoload/) and the colorschemes (colors/) in this
+" repo are found by both Vim and Neovim.
+let s:config_dir = fnamemodify(resolve(expand('<sfile>:p')), ':h')
+execute 'set runtimepath^=' . fnameescape(s:config_dir)
 
 syntax on 
 
@@ -27,9 +36,24 @@ highlight ColorColumn ctermbg=0 guibg=lightgrey
 "}}}
 
 
+
 " Color schemes{{{
-colorscheme molokai
+silent! colorscheme molokai
 "}}}
+
+
+" Plugins {{{
+" Plugins are managed by vim-plug, vendored in this repo (vim/autoload/plug.vim).
+" plug#end() also turns on 'filetype plugin indent' and 'syntax'.
+if has('nvim')
+    let s:plug_dir = stdpath('data') . '/plugged'
+else
+    let s:plug_dir = expand('~/.vim/plugged')
+endif
+call plug#begin(s:plug_dir)
+execute 'source' fnameescape(s:config_dir . '/plugins.vim')
+call plug#end()
+" }}}
 
 
 " Airline{{{
@@ -57,7 +81,15 @@ set wildmenu
 
 
 " Undo files {{{
-set undodir=./undodir
+" One central directory instead of an ./undodir in every working directory.
+if has('nvim')
+    let &undodir = stdpath('state') . '/undo'
+else
+    let &undodir = expand('~/.vim/undo')
+endif
+if !isdirectory(&undodir)
+    call mkdir(&undodir, 'p')
+endif
 set undofile
 " }}}
 
@@ -145,6 +177,34 @@ let g:pomodoro_do_log = 1
 "}}}
 
 " Diabling Indent line for tex file(Formatting purposes){{{
-au BufRead,BufWritePre *tex :IndentLinesDisable 
+au BufRead,BufWritePre *tex silent! IndentLinesDisable
 "}}
+
+"Dictionary{{{
+au BufRead,BufWritePre *tex,*txt :setlocal spell spelllang=en_us 
+
+"}}}
+
+" Fold {{{
+au BufRead,BufWritePre *tex,*txt :setlocal foldmethod=marker
+au BufRead,BufWritePre *tex,*txt :setlocal foldmarker=>>>,<<<
+" }}}
+
+"Execute make file{{{
+nnoremap cp :!make<CR>
+"}}}
 "
+"AutoSave
+let g:autosave_enabled = 1
+
+function! ToggleAutoSave()
+    let g:autosave_enabled = !g:autosave_enabled
+    echo "Autosave: " . (g:autosave_enabled ? "ON" : "OFF")
+endfunction
+
+autocmd TextChanged,TextChangedI,InsertLeave,FocusLost *
+    \ if g:autosave_enabled && &modifiable && !&readonly |
+    \   silent! update |
+    \ endif
+
+nnoremap <leader>as :call ToggleAutoSave()<CR>
